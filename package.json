@@ -1,0 +1,23 @@
+{
+  "name": "habit-tracker-web-technology-project",
+  "version": "1.0.0",
+  "description": "A full-stack habit tracker website built with HTML, CSS, JavaScript, and Node.js.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.5"
+  },
+  "keywords": [
+    "habit-tracker",
+    "web-technology",
+    "html",
+    "css",
+    "javascript",
+    "node"
+  ],
+  "author": "",
+  "license": "MIT"
+}
