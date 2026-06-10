@@ -1,0 +1,31 @@
+[
+  {
+    "id": "we4vk1zfmpnptp8w",
+    "name": "Morning study",
+    "category": "College",
+    "color": "#1a73e8",
+    "target": "45 min",
+    "createdAt": "2026-05-27",
+    "completions": {
+      "2026-05-27": true
+    }
+  },
+  {
+    "id": "dutr7y1impnptp8w",
+    "name": "Drink water",
+    "category": "Health",
+    "color": "#0f9d58",
+    "target": "8 glasses",
+    "createdAt": "2026-05-27",
+    "completions": {}
+  },
+  {
+    "id": "vk699822mpnptp8w",
+    "name": "Read notes",
+    "category": "Learning",
+    "color": "#fbbc04",
+    "target": "20 min",
+    "createdAt": "2026-05-27",
+    "completions": {}
+  }
+]

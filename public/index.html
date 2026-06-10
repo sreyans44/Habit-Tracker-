@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HabitFlow | Habit Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand">
+          <div class="brand-mark">H</div>
+          <div>
+            <strong>HabitFlow</strong>
+            <span>Daily progress</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" type="button" data-view="dashboard">
+            <span>D</span>
+            Dashboard
+          </button>
+          <button class="nav-item" type="button" data-view="habits">
+            <span>H</span>
+            Habits
+          </button>
+          <button class="nav-item" type="button" data-view="analytics">
+            <span>A</span>
+            Analytics
+          </button>
+          <button class="nav-item" type="button" data-view="settings">
+            <span>S</span>
+            Settings
+          </button>
+        </nav>
+
+        <div class="sidebar-card">
+          <span class="mini-label">This week</span>
+          <strong id="sidebarRate">0%</strong>
+          <p>Completion rate across all habits.</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Web Technology Project</p>
+            <h1 id="pageTitle">Habit Tracker</h1>
+          </div>
+          <div class="date-pill" id="todayLabel"></div>
+        </header>
+
+        <section class="view active" data-view-panel="dashboard">
+          <section class="overview-grid" aria-label="Habit overview">
+            <article class="metric-card">
+              <span>Total habits</span>
+              <strong id="totalHabits">0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Done today</span>
+              <strong id="doneToday">0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Best streak</span>
+              <strong id="bestStreak">0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Weekly rate</span>
+              <strong id="weeklyRate">0%</strong>
+            </article>
+          </section>
+
+          <section class="workspace">
+            <div class="panel habit-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Today</p>
+                  <h2>Your habits</h2>
+                </div>
+                <select id="categoryFilter" aria-label="Filter habits by category">
+                  <option value="all">All categories</option>
+                </select>
+              </div>
+              <div class="habit-list" id="habitList"></div>
+            </div>
+
+            <div class="panel form-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Create</p>
+                  <h2>New habit</h2>
+                </div>
+              </div>
+
+              <form id="habitForm">
+                <label>
+                  Habit name
+                  <input id="habitName" name="name" type="text" placeholder="Exercise, study, journal..." required />
+                </label>
+
+                <label>
+                  Category
+                  <input id="habitCategory" name="category" type="text" placeholder="Health, College, Personal" />
+                </label>
+
+                <label>
+                  Daily target
+                  <input id="habitTarget" name="target" type="text" placeholder="30 min, 8 glasses, 10 pages" />
+                </label>
+
+                <label>
+                  Color
+                  <input id="habitColor" name="color" type="color" value="#1a73e8" />
+                </label>
+
+                <button class="primary-btn" type="submit">Add habit</button>
+              </form>
+
+              <div class="calendar-panel">
+                <div class="panel-header compact">
+                  <div>
+                    <p class="eyebrow">Last 7 days</p>
+                    <h2>Progress</h2>
+                  </div>
+                </div>
+                <div class="week-strip" id="weekStrip"></div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" data-view-panel="habits">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">All habits</p>
+                <h2>Habit library</h2>
+              </div>
+            </div>
+            <div class="table-list" id="habitTable"></div>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="analytics">
+          <div class="analytics-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Weekly</p>
+                  <h2>Completion chart</h2>
+                </div>
+              </div>
+              <div class="bar-chart" id="analyticsChart"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Categories</p>
+                  <h2>Breakdown</h2>
+                </div>
+              </div>
+              <div class="category-list" id="categoryBreakdown"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="settings">
+          <div class="settings-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Data</p>
+                  <h2>Storage settings</h2>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Current storage</strong>
+                  <span id="storageStatus">Checking...</span>
+                </div>
+              </div>
+              <button class="danger-btn" type="button" id="resetLocalData">Reset browser data</button>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Project</p>
+                  <h2>About</h2>
+                </div>
+              </div>
+              <div class="about-list">
+                <span>Frontend: HTML, CSS, JavaScript</span>
+                <span>Backend: Node.js REST API</span>
+                <span>Live Server: Browser localStorage fallback</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="habitTemplate">
+      <article class="habit-item">
+        <button class="check-button" type="button" aria-label="Toggle habit completion"></button>
+        <div class="habit-info">
+          <strong></strong>
+          <span></span>
+        </div>
+        <div class="habit-meta">
+          <span class="streak-badge"></span>
+          <button class="delete-button" type="button" aria-label="Delete habit">x</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
